@@ -130,8 +130,10 @@ function Home() {
         </div>
 
         <div className="works-grid">
-          {publications.map((pub) => (
-            <Link
+          {publications
+            .filter((pub) => pub.selected)
+            .map((pub) => (
+              <Link
               key={pub.id}
               to={`/projects?open=${pub.id}`}
               className="work-card-link"

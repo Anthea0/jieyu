@@ -304,27 +304,27 @@ a {
   border-bottom-color: var(--primary-color);
 }
 
-/* --- Selected Works (Quiet Unboxed 2x2 Grid) --- */
+/* --- Selected Works (Quiet Unboxed 3-Column Strip) --- */
 .works-section {
-  margin-bottom: 58px;
+  margin-bottom: 56px;
 }
 
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px 26px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 18px;
 }
 
 .work-card-link {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none;
 }
 
 .work-media {
   width: 100%;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 2 / 1;
   border-radius: 4px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -334,7 +334,7 @@ a {
 
 .work-media.is-diagram {
   background-color: var(--figure-bg);
-  padding: 8px;
+  padding: 6px;
 }
 
 .work-card-link:hover .work-media {
@@ -359,7 +359,7 @@ a {
 
 .work-title {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 500;
   line-height: 1.44;
   color: var(--primary-color);
@@ -373,7 +373,7 @@ a {
 
 .work-meta {
   margin: 0;
-  font-size: 0.81rem;
+  font-size: 0.79rem;
   color: var(--text-light);
   line-height: 1.45;
 }

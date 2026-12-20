@@ -20,6 +20,7 @@ export const profile = {
 export const publications = [
   {
     id: 'chi27',
+    selected: true,
     year: '2027',
     badge: 'CHI',
     shortMeta: 'CHI 2027 · To Appear',
@@ -53,6 +54,7 @@ export const publications = [
   },
   {
     id: 'uist26',
+    selected: true,
     year: '2026',
     badge: 'UIST',
     shortMeta: 'UIST 2026 Adjunct',
@@ -84,6 +86,7 @@ export const publications = [
   },
   {
     id: 'chi26',
+    selected: true,
     year: '2026',
     badge: 'CHI',
     shortMeta: 'CHI 2026',
@@ -115,6 +118,7 @@ export const publications = [
   },
   {
     id: 'sa25',
+    selected: false,
     year: '2025',
     badge: 'SIGGRAPH Asia',
     shortMeta: 'SIGGRAPH Asia 2025 · Posters',
