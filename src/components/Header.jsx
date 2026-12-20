@@ -1,98 +1,107 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom'; // 引入路由链接组件
-import { useTheme } from '../context/ThemeContext'; // 引入 Context（注意路径是 ../）
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
+import { profile } from '../data/siteData';
 
-// 删除了所有传参
 function Header() {
-    // 从 Context 获取状态和切换函数
-    const { isDarkMode, toggleTheme } = useTheme();
-    
-    const navLinkStyle = ({ isActive }) => ({
-        color: isActive ? (isDarkMode ? '#E8EDF5' : '#0F172A') : (isDarkMode ? '#64748B' : '#94A3B8'),
-        textDecoration: 'none',
-        fontFamily: "'Hanken Grotesk', sans-serif",
-        fontWeight: 400,
-        fontSize: '0.9rem',
-        letterSpacing: '0.03em',
-        paddingBottom: '6px',
-        position: 'relative',
-    });
+  const { isDarkMode, toggleTheme } = useTheme();
+  const location = useLocation();
+  const isPublications =
+    location.pathname === '/projects' || location.pathname === '/publications';
 
-    return (
-        <header style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '28px 0 16px 0',
-            borderBottom: 'none'
-        }}>
-            <div style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontStyle: 'italic',
-                fontSize: '1.7rem',
-                fontWeight: 400,
-                color: isDarkMode ? '#E8EDF5' : '#0F172A',
-                letterSpacing: '0.01em'
-            }}>
-                Jie Yu
-            </div>
+  return (
+    <header className="site-header">
+      <Link to="/" className="site-brand">
+        {profile.name}
+      </Link>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-                <nav>
-                    <ul style={{ listStyle: 'none', display: 'flex', gap: '24px', margin: 0, padding: 0 }}>
-                        {[
-                            { to: '/', label: 'about' },
-                            { to: '/projects', label: 'publications' },
-                            { to: '/cv', label: 'cv' }
-                        ].map(({ to, label }) => (
-                            <li key={to} style={{ position: 'relative' }}>
-                                <NavLink to={to} style={navLinkStyle} end={to === '/'}>
-                                    {({ isActive }) => (
-                                        <>
-                                            {label}
-                                            {isActive && (
-                                                <span style={{
-                                                    position: 'absolute',
-                                                    bottom: '-2px',
-                                                    left: '50%',
-                                                    transform: 'translateX(-50%)',
-                                                    width: '4px',
-                                                    height: '4px',
-                                                    borderRadius: '50%',
-                                                    backgroundColor: '#0F172A',
-                                                    display: 'block'
-                                                }} />
-                                            )}
-                                        </>
-                                    )}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
+      <div className="header-right">
+        <nav className="site-nav" aria-label="Primary navigation">
+          <ul>
+            <li>
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) =>
+                  `nav-item-link${isActive ? ' active' : ''}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    about
+                    {isActive && <span className="nav-active-dot" />}
+                  </>
+                )}
+              </NavLink>
+            </li>
+            <li>
+              <Link
+                to="/projects"
+                className={`nav-item-link${isPublications ? ' active' : ''}`}
+              >
+                publications
+                {isPublications && <span className="nav-active-dot" />}
+              </Link>
+            </li>
+            <li>
+              <NavLink
+                to="/cv"
+                className={({ isActive }) =>
+                  `nav-item-link${isActive ? ' active' : ''}`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    cv
+                    {isActive && <span className="nav-active-dot" />}
+                  </>
+                )}
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
 
-                <button
-                    onClick={toggleTheme}
-                    style={{
-                        background: 'transparent',
-                        border: 'none',
-                        borderRadius: '50%',
-                        width: '28px',
-                        height: '28px',
-                        cursor: 'pointer',
-                        color: isDarkMode ? '#64748B' : '#94A3B8',
-                        fontSize: '0.95rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'color 0.2s'
-                    }}
-                >
-                    {isDarkMode ? '🌙' : '☀️'}
-                </button>
-            </div>
-        </header>
-    );
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {isDarkMode ? (
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          ) : (
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          )}
+        </button>
+      </div>
+    </header>
+  );
 }
 
 export default Header;

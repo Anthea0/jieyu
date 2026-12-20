@@ -1,11 +1,29 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext, useEffect } from 'react';
 
-// 1. 创建 Context
 const ThemeContext = createContext();
 
-// 2. 创建 Provider 组件
 export function ThemeProvider({ children }) {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return window.localStorage.getItem('yujie-theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const theme = isDarkMode ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDarkMode ? '#0A0F1C' : '#F0F4F8');
+    }
+    try {
+      window.localStorage.setItem('yujie-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [isDarkMode]);
 
   const toggleTheme = () => {
     setIsDarkMode((prevMode) => !prevMode);
@@ -18,7 +36,6 @@ export function ThemeProvider({ children }) {
   );
 }
 
-// 3. 导出一个快捷的自定义 Hook，方便其他组件调用
 export function useTheme() {
   return useContext(ThemeContext);
 }
