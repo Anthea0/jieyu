@@ -4,7 +4,7 @@ export const profile = {
   advisorName: 'Xin Tong',
   advisorUrl: 'https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=435',
   labName: 'ARK Lab',
-  labUrl: 'https://arklab-hkustgz.com/',
+  labUrl: 'https://arklab-hkustgz.com/homepage.html',
   portraitWebp: '/img/myphoto.webp',
   portraitFallback: '/img/myphoto.jpg',
   lastUpdated: 'Dec 2026',
